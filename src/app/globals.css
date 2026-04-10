@@ -1,0 +1,434 @@
+/* =============================================
+   NEXTSTEP HQ — Nothing Design System
+   OLED black, monochrome, typography-driven
+   ============================================= */
+
+:root {
+  --black: #000000;
+  --surface: #111111;
+  --surface-raised: #1A1A1A;
+  --border: #222222;
+  --border-visible: #333333;
+  --text-disabled: #666666;
+  --text-secondary: #999999;
+  --text-primary: #E8E8E8;
+  --text-display: #FFFFFF;
+  --accent: #D71921;
+  --accent-subtle: rgba(215,25,33,0.15);
+  --success: #4A9E5C;
+  --warning: #D4A843;
+
+  --font-body: 'Space Grotesk', 'DM Sans', system-ui, sans-serif;
+  --font-mono: 'Space Mono', 'JetBrains Mono', 'SF Mono', monospace;
+  --font-display: 'Doto', 'Space Mono', monospace;
+
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-2xl: 48px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; width: 100%; overflow: hidden; }
+body {
+  font-family: var(--font-body);
+  background: var(--black);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+}
+
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-track { background: var(--black); }
+::-webkit-scrollbar-thumb { background: var(--border-visible); }
+
+/* ===== PASSWORD GATE ===== */
+.gate {
+  position: fixed; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--black);
+}
+.gate-inner {
+  width: 300px;
+  text-align: center;
+}
+.gate-brand {
+  font-family: var(--font-body);
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: 6px;
+  color: var(--text-display);
+  margin-bottom: 4px;
+}
+.gate-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  margin-bottom: 48px;
+}
+.gate-form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.gate-field {
+  position: relative;
+  text-align: left;
+}
+.gate-field-label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.gate-input {
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--border-visible);
+  padding: 8px 0;
+  color: var(--text-display);
+  font-family: var(--font-mono);
+  font-size: 16px;
+  letter-spacing: 6px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.gate-input:focus { border-bottom-color: var(--text-primary); }
+.gate-input-error { border-bottom-color: var(--accent) !important; }
+.gate-error {
+  position: absolute;
+  right: 0; top: 0;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  text-transform: uppercase;
+}
+.gate-btn {
+  background: transparent;
+  border: 1px solid var(--border-visible);
+  border-radius: 999px;
+  padding: 12px 24px;
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s;
+}
+.gate-btn:hover { border-color: var(--text-primary); color: var(--text-display); }
+
+/* ===== DASHBOARD ===== */
+.dashboard {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--black);
+}
+
+/* ===== HEADER ===== */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--space-lg);
+  height: 44px;
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+.h-left {
+  display: flex;
+  align-items: center;
+  gap: var(--space-lg);
+}
+.h-brand {
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 4px;
+  color: var(--text-display);
+}
+.h-time {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-secondary);
+  letter-spacing: 0.04em;
+}
+.h-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.h-status-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--success);
+}
+.h-status-text {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+}
+
+/* ===== HERO METRICS ===== */
+.hero {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 1fr;
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+.hero-metric {
+  padding: 4px var(--space-md);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.hero-metric:last-child { border-right: none; }
+.hero-label {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  margin-bottom: 2px;
+}
+.hero-value {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--text-display);
+  letter-spacing: -0.02em;
+}
+.hero-value-sm {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--text-display);
+}
+.hero-sub {
+  font-family: var(--font-mono);
+  font-size: 8px;
+  letter-spacing: 0.06em;
+  color: var(--text-disabled);
+  text-transform: uppercase;
+}
+
+/* Segmented progress bar — Nothing signature */
+.seg-bar {
+  display: flex;
+  gap: 2px;
+  margin-top: 4px;
+}
+.seg {
+  flex: 1;
+  height: 4px;
+  background: var(--border);
+}
+.seg.filled {
+  background: var(--text-display);
+}
+.seg.filled-green {
+  background: var(--success);
+}
+
+/* ===== MAIN GRID ===== */
+.main-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  grid-template-areas:
+    "map schools"
+    "globe schools";
+  min-height: 0;
+}
+
+/* ===== PANELS ===== */
+.panel {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  min-height: 0;
+}
+.panel:nth-child(1) {
+  grid-area: map;
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.panel:nth-child(2) {
+  grid-area: schools;
+  border-left: none;
+}
+.panel:nth-child(3) {
+  grid-area: globe;
+  border-right: 1px solid var(--border);
+}
+
+.p-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-sm) var(--space-md);
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+.p-title {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+}
+.p-meta {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: var(--text-disabled);
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.dot {
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+}
+.dot-green { background: var(--success); }
+.dot-red { background: var(--accent); }
+
+/* ===== MAP ===== */
+.map-wrap {
+  flex: 1;
+  min-height: 0;
+}
+.map-wrap .leaflet-container { background: var(--black) !important; }
+.leaflet-control-attribution {
+  background: rgba(0,0,0,0.8) !important;
+  color: var(--text-disabled) !important;
+  font-size: 8px !important;
+  border: none !important;
+}
+.leaflet-control-attribution a { color: var(--text-secondary) !important; }
+.tt {
+  background: var(--surface) !important;
+  border: 1px solid var(--border-visible) !important;
+  border-radius: 4px !important;
+  padding: 6px 10px !important;
+  color: var(--text-primary) !important;
+  font-family: var(--font-body) !important;
+  font-size: 11px !important;
+  box-shadow: none !important;
+}
+.tt::before { border-top-color: var(--border-visible) !important; }
+
+/* ===== FOCUS SCHOOLS ===== */
+.focus-panel { min-height: 0; }
+.focus-scroll {
+  flex: 1;
+  overflow-y: auto;
+  min-height: 0;
+}
+.school-block {
+  border-bottom: 1px solid var(--border);
+}
+.school-block:last-child { border-bottom: none; }
+.school-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 4px var(--space-md);
+  background: var(--surface);
+}
+.school-name {
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-display);
+  letter-spacing: 0.02em;
+}
+.school-full {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-disabled);
+  letter-spacing: 0.04em;
+  margin-left: var(--space-sm);
+}
+.school-ratio {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  color: var(--text-display);
+}
+.school-ratio .dim { color: var(--text-disabled); }
+
+/* Professor compact grid */
+.prof-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding: 0;
+}
+.pg-item {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 0px 4px;
+  border-bottom: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+  min-width: 0;
+  line-height: 1.4;
+}
+.pg-item:nth-child(4n) { border-right: none; }
+.pg-active { background: rgba(74,158,92,0.04); }
+.pg-check {
+  width: 7px;
+  height: 7px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 7px;
+  color: var(--success);
+  border: 1px solid var(--border-visible);
+  border-radius: 1px;
+}
+.pg-on {
+  border-color: var(--success);
+  background: rgba(74,158,92,0.12);
+}
+.pg-name {
+  font-family: var(--font-body);
+  font-size: 8px;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pg-active .pg-name { color: var(--text-display); }
+
+/* ===== GLOBE ===== */
+.globe-panel { position: relative; }
+.globe-wrap {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* ===== LEAD METRIC ===== */
+.hero-metric-lead {
+  background: var(--surface);
+}
