@@ -1,0 +1,42 @@
+// All Washington State Community & Technical Colleges
+export const waColleges = [
+  { id: 'bates', name: 'Bates Technical College', city: 'Tacoma', lat: 47.2529, lng: -122.4443, active: false },
+  { id: 'bellingham', name: 'Bellingham Technical College', city: 'Bellingham', lat: 48.7488, lng: -122.4788, active: false },
+  { id: 'bigbend', name: 'Big Bend Community College', city: 'Moses Lake', lat: 47.1301, lng: -119.2781, active: false },
+  { id: 'cascadia', name: 'Cascadia College', city: 'Bothell', lat: 47.7746, lng: -122.1898, active: false },
+  { id: 'centralia', name: 'Centralia College', city: 'Centralia', lat: 46.7166, lng: -122.9541, active: false },
+  { id: 'clark', name: 'Clark College', city: 'Vancouver', lat: 45.6388, lng: -122.6519, active: false },
+  { id: 'cloverpark', name: 'Clover Park Technical College', city: 'Lakewood', lat: 47.1508, lng: -122.5253, active: false },
+  { id: 'columbia', name: 'Columbia Basin College', city: 'Pasco', lat: 46.2476, lng: -119.2062, active: false },
+  { id: 'edmonds', name: 'Edmonds College', city: 'Lynnwood', lat: 47.8107, lng: -122.3340, active: false },
+  { id: 'everett', name: 'Everett Community College', city: 'Everett', lat: 47.9790, lng: -122.2015, active: false },
+  { id: 'graysharbor', name: 'Grays Harbor College', city: 'Aberdeen', lat: 46.9754, lng: -123.8157, active: false },
+  { id: 'greenriver', name: 'Green River College', city: 'Auburn', lat: 47.3073, lng: -122.2177, active: false },
+  { id: 'highline', name: 'Highline College', city: 'Des Moines', lat: 47.3863, lng: -122.3106, active: false },
+  { id: 'lwtech', name: 'Lake Washington Institute of Technology', city: 'Kirkland', lat: 47.6979, lng: -122.1936, active: false },
+  { id: 'lowercolumbia', name: 'Lower Columbia College', city: 'Longview', lat: 46.1470, lng: -122.9274, active: false },
+  { id: 'northseattle', name: 'North Seattle College', city: 'Seattle', lat: 47.7178, lng: -122.3353, active: false },
+  { id: 'olympic', name: 'Olympic College', city: 'Bremerton', lat: 47.5657, lng: -122.6329, active: false },
+  { id: 'peninsula', name: 'Peninsula College', city: 'Port Angeles', lat: 48.1082, lng: -123.4209, active: false },
+  { id: 'pierce-fs', name: 'Pierce College Fort Steilacoom', city: 'Lakewood', lat: 47.1553, lng: -122.5642, active: false },
+  { id: 'pierce-p', name: 'Pierce College Puyallup', city: 'Puyallup', lat: 47.1717, lng: -122.2727, active: false },
+  { id: 'rtc', name: 'Renton Technical College', city: 'Renton', lat: 47.4690, lng: -122.1848, active: false },
+  { id: 'seattlecentral', name: 'Seattle Central College', city: 'Seattle', lat: 47.6164, lng: -122.3215, active: false },
+  { id: 'shoreline', name: 'Shoreline Community College', city: 'Shoreline', lat: 47.7554, lng: -122.3448, active: false },
+  { id: 'skagit', name: 'Skagit Valley College', city: 'Mount Vernon', lat: 48.4199, lng: -122.3367, active: false },
+  { id: 'spscc', name: 'South Puget Sound Community College', city: 'Olympia', lat: 47.0073, lng: -122.7871, active: true },
+  { id: 'southseattle', name: 'South Seattle College', city: 'Seattle', lat: 47.5298, lng: -122.3191, active: false },
+  { id: 'scc', name: 'Spokane Community College', city: 'Spokane', lat: 47.6944, lng: -117.3646, active: false },
+  { id: 'sfcc', name: 'Spokane Falls Community College', city: 'Spokane', lat: 47.6941, lng: -117.4356, active: false },
+  { id: 'tacomacc', name: 'Tacoma Community College', city: 'Tacoma', lat: 47.2101, lng: -122.4991, active: false },
+  { id: 'wallawalla', name: 'Walla Walla Community College', city: 'Walla Walla', lat: 46.0499, lng: -118.3695, active: false },
+  { id: 'wenatchee', name: 'Wenatchee Valley College', city: 'Wenatchee', lat: 47.4235, lng: -120.3103, active: false },
+  { id: 'whatcom', name: 'Whatcom Community College', city: 'Bellingham', lat: 48.7920, lng: -122.4847, active: false },
+  { id: 'yakima', name: 'Yakima Valley College', city: 'Yakima', lat: 46.5946, lng: -120.4983, active: false },
+];
+
+// Schools with active NextStep presence (for the 3D globe)
+export const globalSchools = [
+  { lat: 47.0073, lng: -122.7871, name: 'SPSCC — Olympia, WA', color: '#4A9E5C', size: 0.4 },
+  { lat: 12.3833, lng: -12.2167, name: 'Dindifelo, Senegal', color: '#4A9E5C', size: 0.4 },
+];
